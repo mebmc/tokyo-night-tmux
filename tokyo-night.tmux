@@ -7,22 +7,26 @@
 # email      hi@logico.com.ar                                         +
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
 
-RESET="#[fg=brightwhite,bg=#15161e,nobold,noitalics,nounderscore,nodim]"
+# Colours are terminal palette names, not hex, so the bar follows whatever
+# scheme the terminal has (such as one set with tinty). colour18 and colour19
+# are the Base24 background shades (base01, base02) that tinted-terminal
+# themes put in palette slots 18 and 19.
+RESET="#[fg=brightwhite,bg=colour18,nobold,noitalics,nounderscore,nodim]"
 CURRENT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 tmux set -g status-left-length 80
 tmux set -g status-right-length 150
 
 # Highlight colors
-tmux set -g mode-style "fg=#a9b1d6,bg=#2A2F41"
+tmux set -g mode-style "fg=white,bg=colour19"
 
-tmux set -g message-style "bg=#7aa2f7,fg=#2A2F41"
-tmux set -g message-command-style "fg=#c0caf5,bg=#2A2F41"
+tmux set -g message-style "bg=blue,fg=colour19"
+tmux set -g message-command-style "fg=white,bg=colour19"
 
-tmux set -g pane-border-style "fg=#2A2F41"
-tmux set -g pane-active-border-style "fg=#7aa2f7"
+tmux set -g pane-border-style "fg=colour19"
+tmux set -g pane-active-border-style "fg=blue"
 
-tmux set -g status-style bg="#1A1B26"
+tmux set -g status-style "bg=colour18"
 
 SCRIPTS_PATH="$CURRENT_DIR/src"
 TMUX_VARS="$(tmux show -g)"
@@ -48,13 +52,13 @@ zoom_number="#($SCRIPTS_PATH/custom-number.sh #P $zoom_id_style)"
 
 #+--- Bars LEFT ---+
 # Session name
-tmux set -g status-left "#[fg=#1F2335,bg=#6441a5,bold] #{?client_prefix,󰠠 ,#[dim]󰤂 }#[fg=#ffffff,bg=#6441a5,bold,nodim]#S $RESET"
+tmux set -g status-left "#[fg=colour18,bg=magenta,bold] #{?client_prefix,󰠠 ,#[dim]󰤂 }#[fg=brightwhite,bg=magenta,bold,nodim]#S $RESET"
 
 #+--- Windows ---+
 # Focus
-tmux set -g window-status-current-format "#[fg=#44dfaf,bg=#1F2335]   #[fg=#a9b1d6]$window_number #[bold,nodim]#W#[nobold,dim]#{?window_zoomed_flag, $zoom_number, $custom_pane} #{?window_last_flag,,} "
+tmux set -g window-status-current-format "#[fg=green,bg=colour19]   #[fg=white]$window_number #[bold,nodim]#W#[nobold,dim]#{?window_zoomed_flag, $zoom_number, $custom_pane} #{?window_last_flag,,} "
 # Unfocused
-tmux set -g window-status-format "#[fg=#c0caf5,bg=default,none,dim]   $window_number #W#[nobold,dim]#{?window_zoomed_flag, $zoom_number, $custom_pane}#[fg=yellow,blink] #{?window_last_flag,󰁯 ,} "
+tmux set -g window-status-format "#[fg=white,bg=default,none,dim]   $window_number #W#[nobold,dim]#{?window_zoomed_flag, $zoom_number, $custom_pane}#[fg=yellow,blink] #{?window_last_flag,󰁯 ,} "
 
 #+--- Bars RIGHT ---+
 tmux set -g status-right ""
